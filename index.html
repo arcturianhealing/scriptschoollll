@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Script School | Screenwriting & Filmmaking Programs</title>
+  <meta name="description" content="Master the craft of screenwriting and film production with professional instruction, personalized mentorship, and a creative community. Turn your story ideas into finished screenplays.">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <style>
+    /* CSS RESET & VARS */
+    :root {
+      --bg-dark: #07080b;
+      --bg-surface: rgba(18, 20, 26, 0.7);
+      --bg-card: rgba(26, 29, 38, 0.85);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-color-glow: rgba(229, 169, 59, 0.3);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #e5a93b;
+      --accent-glow: rgba(229, 169, 59, 0.15);
+      --accent-hover: #f1c26f;
+      --font-serif: 'Cinzel', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+    /* Ambient Glow Backgrounds */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(229, 169, 59, 0.05) 0%, rgba(0,0,0,0) 70%);
+      top: -100px;
+      right: -100px;
+      z-index: -1;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(229, 169, 59, 0.03) 0%, rgba(0,0,0,0) 70%);
+      bottom: 20%;
+      left: -200px;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .ambient-glow-2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(229, 169, 59, 0.04) 0%, rgba(0,0,0,0) 70%);
+      top: 45%;
+      right: -100px;
+      z-index: -1;
+      pointer-events: none;
+    }
+    /* Custom Unique Grid Pattern overlay */
+    .pattern-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: 60px 60px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+      z-index: -2;
+      pointer-events: none;
+    }
+    /* Typography & Utilities */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
+    p {
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    a:hover {
+      color: var(--accent-hover);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background-color: var(--accent);
+      color: #07080b;
+      border: 1px solid var(--accent);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background-color: transparent;
+      color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      box-shadow: 0 6px 25px rgba(229, 169, 59, 0.25);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.03);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      border: 1px solid var(--border-color-glow);
+      margin-bottom: 1rem;
+    }
+    /* HEADER */
+    header {
+      padding: 2.5rem 0;
+      position: absolute;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+    .header-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span {
+      color: var(--accent);
+    }
+    /* HERO SECTION */
+    .hero {
+      padding: 10rem 0 6rem 0;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .hero-content {
+      max-width: 800px;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      max-width: 650px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    /* FEATURED COURSES SECTION */
+    .courses-section {
+      padding: 6rem 0;
+      position: relative;
+    }
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-title-wrap h2 {
+      font-size: 2.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .section-title-wrap p {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .course-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 15px 40px rgba(229, 169, 59, 0.12);
+    }
+    .card-img-wrap {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    .course-card:hover .card-img {
+      transform: scale(1.06);
+    }
+    .card-content {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-start-date {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .card-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .card-details-list {
+      list-style: none;
+      margin-bottom: 1.8rem;
+    }
+    .card-details-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+    .card-details-list li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .card-footer-info {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .card-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-family: var(--font-sans);
+    }
+    .card-link {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .card-link svg {
+      width: 16px;
+      height: 16px;
+      transition: var(--transition);
+    }
+    .card-link:hover svg {
+      transform: translateX(4px);
+    }
+    /* EDITORIAL ROADMAP + DIRECTORY SECTION */
+    .editorial-section {
+      padding: 6rem 0;
+      position: relative;
+    }
+    .editorial-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 4rem;
+    }
+    /* Left Sidebar Navigation */
+    .editorial-sidebar {
+      position: sticky;
+      top: 4rem;
+      height: fit-content;
+    }
+    .sidebar-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(12px);
+    }
+    .sidebar-block h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--accent);
+    }
+    .sidebar-nav {
+      list-style: none;
+    }
+    .sidebar-nav li {
+      margin-bottom: 0.8rem;
+    }
+    .sidebar-nav a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: inline-block;
+    }
+    .sidebar-nav a:hover {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+    /* Content Area (Article) */
+    .article-wrap {
+      max-width: 800px;
+    }
+    .article-header {
+      margin-bottom: 2.5rem;
+    }
+    .article-title {
+      font-size: 2.2rem;
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+    }
+    .article-meta {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .article-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .article-meta svg {
+      width: 14px;
+      height: 14px;
+    }
+    .article-content {
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: #d1d5db;
+    }
+    .article-content p {
+      margin-bottom: 1.8rem;
+      color: #d1d5db;
+    }
+    .article-content h2 {
+      font-size: 1.6rem;
+      margin: 3rem 0 1.2rem 0;
+      color: #ffffff;
+    }
+    .article-content ul {
+      margin: 0 0 1.8rem 1.8rem;
+    }
+    .article-content li {
+      margin-bottom: 0.6rem;
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--accent);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      font-style: italic;
+      color: var(--accent);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+    }
+    /* Directory Lists inside Article Layout */
+    .directory-group {
+      margin: 3.5rem 0;
+      padding: 2.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      backdrop-filter: blur(12px);
+    }
+    .directory-group h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .directory-group h3 svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+    }
+    .directory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .directory-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .directory-item a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .directory-item a:hover {
+      color: var(--accent);
+    }
+    .directory-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    /* FAQs ACCORDION SECTION */
+    .faq-section {
+      padding: 6rem 0;
+      position: relative;
+    }
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item:hover {
+      border-color: rgba(229, 169, 59, 0.2);
+    }
+    .faq-header {
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .faq-header h3 {
+      font-size: 1.05rem;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      letter-spacing: normal;
+      color: #ffffff;
+      padding-right: 1.5rem;
+    }
+    .faq-icon {
+      width: 18px;
+      height: 18px;
+      transition: var(--transition);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+    .faq-content {
+      padding: 0 2rem 1.5rem 2rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .faq-item.active .faq-body {
+      max-height: 250px; /* Large enough to accommodate content */
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-item.active {
+      border-color: var(--accent);
+      background: rgba(26, 29, 38, 0.4);
+    }
+    /* CONTACT SECTION */
+    .contact-section {
+      padding: 6rem 0;
+      position: relative;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .contact-info-wrap {
+      max-width: 500px;
+    }
+    .contact-info-wrap h2 {
+      font-size: 2.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-info-wrap p {
+      margin-bottom: 2.5rem;
+    }
+    .contact-methods {
+      margin-bottom: 3rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+    }
+    .contact-icon-box {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .contact-icon-box svg {
+      width: 20px;
+      height: 20px;
+    }
+    .contact-text h4 {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .contact-text p, .contact-text a {
+      font-size: 1.05rem;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    /* Embedded Google Map Frame */
+    .map-container {
+      width: 100%;
+      height: 450px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(1) invert(0.9) contrast(1.2); /* Cinematic dark maps matching the aesthetics */
+    }
+    /* FOOTER */
+    footer {
+      padding: 4rem 0;
+      background: #040507;
+      border-top: 1px solid var(--border-color);
+    }
+    .footer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.1em;
+    }
+    .footer-logo span {
+      color: var(--accent);
+    }
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .social-link {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+    }
+    .copyright {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+      .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .editorial-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .editorial-sidebar {
+        position: relative;
+        top: 0;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+      .directory-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 8rem 0 4rem 0;
+      }
+      .editorial-section, .courses-section, .faq-section, .contact-section {
+        padding: 4rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Unique Background Pattern overlay -->
+  <div class="pattern-overlay"></div>
+  <div class="ambient-glow-2"></div>
+  <!-- HEADER -->
+  <header>
+    <div class="container header-wrap">
+      <a href="https://scriptschool.org/" class="logo">
+        SCRIPT<span>SCHOOL</span>
+      </a>
+      <a href="#courses" class="btn btn-secondary" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">Explore Courses</a>
+    </div>
+  </header>
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="badge">Professional Screenwriting Education</span>
+      <h1>Master the Art & Craft of <span>Visual Storytelling</span></h1>
+      <p>Go from a great idea to a finished, industry-ready script. Learn from experienced screenwriters, receive constructive feedback, and join a collaborative community.</p>
+      <div class="hero-buttons">
+        <a href="#courses" class="btn btn-primary">Featured Programs</a>
+        <a href="https://scriptschool.org/private-consultations/" class="btn btn-secondary">Book Consultation</a>
+      </div>
+    </div>
+  </section>
+  <!-- FEATURED COURSES SECTION -->
+  <section id="courses" class="courses-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="badge">Enroll Now</span>
+        <h2>Upcoming Cohorts</h2>
+        <p>Interactive peer-to-peer learning with industry professionals. Class sizes are strictly limited to ensure personal feedback.</p>
+      </div>
+      <div class="courses-grid">
+        <!-- Card 1 -->
+        <div class="course-card">
+          <div class="card-img-wrap">
+            <img class="card-img" src="https://scriptschool.org/wp-content/uploads/2025/08/pexels-ron-lach-8085942-1024x683.jpg" alt="Screenwriting 101 Cohort">
+          </div>
+          <div class="card-content">
+            <span class="card-start-date">Starts Feb 1st</span>
+            <h3>Screenwriting 101</h3>
+            <ul class="card-details-list">
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Weekly Course (3 hours every Saturday)
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                Max 8 students - Peer-to-peer learning
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Sundays at 9am - 12pm CST
+              </li>
+            </ul>
+            <div class="card-footer-info">
+              <span class="card-price">$99</span>
+              <a href="https://scriptschool.org/courses/screenwriting-101/" class="card-link">
+                View Course 
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="course-card">
+          <div class="card-img-wrap">
+            <img class="card-img" src="https://scriptschool.org/wp-content/uploads/2026/01/pexels-cottonbro-6877431-1024x683.jpg" alt="Acting Class Session">
+          </div>
+          <div class="card-content">
+            <span class="card-start-date">Starts Jan 31st</span>
+            <h3>Acting Class</h3>
+            <ul class="card-details-list">
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                4-week Weekly Course (12 hours total)
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                Max 8 students - Peer-to-peer learning
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Sundays at 4pm - 6pm PST
+              </li>
+            </ul>
+            <div class="card-footer-info">
+              <span class="card-price">$99</span>
+              <a href="https://scriptschool.org/courses/acting-class/" class="card-link">
+                View Course
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="course-card">
+          <div class="card-img-wrap">
+            <img class="card-img" src="https://scriptschool.org/wp-content/uploads/2025/08/pexels-cottonbro-5435459-1024x683.jpg" alt="Horror Screenplay writing Course">
+          </div>
+          <div class="card-content">
+            <span class="card-start-date">Starts Jan 28th</span>
+            <h3>Horror Screenplay Writing</h3>
+            <ul class="card-details-list">
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                3-week Weekly Course (9 hours total)
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                Max 8 students - Peer-to-peer learning
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Wednesdays at 6pm - 8pm PST
+              </li>
+            </ul>
+            <div class="card-footer-info">
+              <span class="card-price">$299</span>
+              <a href="https://scriptschool.org/courses/horror-movie-screenplay-writing/" class="card-link">
+                View Course
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- EDITORIAL ROADMAP + DIRECTORY SECTION -->
+  <section class="editorial-section">
+    <div class="container editorial-layout">
+      
+      <!-- Sidebar with Quick Links / Program Directory -->
+      <aside class="editorial-sidebar">
+        <div class="sidebar-block">
+          <h3>Programs Directory</h3>
+          <ul class="sidebar-nav">
+            <li><a href="https://scriptschool.org/">Academy Home</a></li>
+            <li><a href="https://scriptschool.org/courses/">All Courses & Labs</a></li>
+            <li><a href="https://scriptschool.org/private-consultations/">Private Consultations</a></li>
+            <li><a href="https://scriptschool.org/youth-programs/">Youth Programs</a></li>
+            <li><a href="https://scriptschool.org/about-us/">About the School</a></li>
+            <li><a href="https://scriptschool.org/blog/">Writing Blog</a></li>
+          </ul>
+        </div>
+        
+        <div class="sidebar-block">
+          <h3>Top Resources</h3>
+          <ul class="sidebar-nav">
+            <li><a href="https://scriptschool.org/are-screenwriters-in-high-demand/">Are Screenwriters in Demand?</a></li>
+            <li><a href="https://scriptschool.org/what-are-the-3-cs-of-screenwriting/">The 3 C's of Screenwriting</a></li>
+          </ul>
+        </div>
+      </aside>
+      <!-- Main Article Content -->
+      <article class="article-wrap">
+        <header class="article-header">
+          <span class="badge">Masterclass Insights</span>
+          <h1 class="article-title">The Complete Screenwriting Roadmap: How to Go From Great Idea to Finished Screenplay</h1>
+          <div class="article-meta">
+            <span>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+              Script School Faculty
+            </span>
+            <span>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              Published Recently
+            </span>
+          </div>
+        </header>
+        <div class="article-content">
+          <p>Every aspiring screenwriter has experienced it. A story idea appears out of nowhere. Maybe it arrives while watching a film. Maybe it comes during a late-night conversation. Maybe it's a character who suddenly feels so real that you can hear their voice in your head. For a moment, everything feels possible. You imagine the opening scene. You picture the climax. You can almost see the finished film playing on a screen.</p>
+          
+          <p>Then comes the difficult part: actually writing it.</p>
+          
+          <p>This is where many aspiring screenwriters discover a frustrating truth: Having a great idea and writing a great screenplay are two completely different skills. In fact, thousands of talented writers never finish the stories they begin. Others complete multiple drafts but struggle to understand why their scripts don't feel professional.</p>
+          <blockquote>
+            "Screenwriting isn't a mysterious talent reserved for a lucky few. It's a craft. And like any craft, it can be learned."
+          </blockquote>
+          <p>Some spend years jumping between books, YouTube videos, podcasts, screenplay analyses, and online forums—absorbing information without ever developing a clear system for applying it. The result is often the same: Unfinished screenplays, frustration, creative self-doubt, endless rewrites, and slow progress.</p>
+          
+          <p>The good news? Screenwriting can be learned. Writers who improve the fastest are rarely the most naturally gifted. They're the ones who learn from experienced professionals, receive constructive feedback, and follow a structured path toward mastery. That's exactly why <a href="https://scriptschool.org/courses/">screenwriting education</a> has become such a valuable resource for aspiring storytellers.</p>
+          
+          <p>Whether your goal is writing feature films, television pilots, horror scripts, or original screenplays, learning the craft systematically can dramatically shorten your learning curve and help you create stronger work.</p>
+          <h2>Why Most Screenwriters Stay Stuck for Years</h2>
+          <p>Let's start with an uncomfortable reality. Most aspiring screenwriters spend far too much time trying to figure everything out on their own. At first, this seems logical. After all, writing appears to be a solitary activity. You sit down. You write. You revise. You repeat.</p>
+          
+          <p>But professional screenwriting doesn't actually work that way. Successful writers constantly learn from <a href="https://scriptschool.org/about-us/">mentors</a>, instructors, producers, development executives, fellow writers, feedback groups, and creative communities. The reason is simple: Writers have blind spots. No matter how talented you are, it's difficult to objectively evaluate your own work. You know the story too well. You know what you intended. Readers only know what's on the page. This gap between intention and execution is where many writers struggle. Without guidance, it can take years to identify recurring weaknesses.</p>
+          <h2>The Hidden Cost of Learning Through Trial and Error</h2>
+          <p>Many aspiring writers believe struggle is part of the process. To some extent, they're right—growth requires effort. However, there is a significant difference between productive struggle and unnecessary struggle.</p>
+          
+          <p>Consider two writers. Writer A spends five years trying to learn screenwriting through trial and error. Writer B spends one year receiving structured instruction, <a href="https://scriptschool.org/about-us/">mentorship</a>, and feedback. Which writer improves faster? In most cases, Writer B. Why? Because professional guidance helps writers avoid common mistakes before those mistakes become habits. Education doesn't replace practice—it makes practice more effective. Instead of guessing, writers gain clarity. Instead of wandering, they follow a roadmap.</p>
+          <h2>Understanding What Makes a Screenplay Work</h2>
+          <p>One of the biggest mistakes new writers make is assuming successful screenplays are built entirely on creativity. Creativity matters. But professional screenwriters understand that storytelling is also technical. Strong screenplays depend on structure, character development, dialogue, pacing, conflict, theme, visual storytelling, and emotional engagement. Each of these elements influences the audience experience. If one area is weak, the entire screenplay can suffer. This is why professional screenwriters spend years studying storytelling principles. They understand that inspiration may start a screenplay, but craftsmanship finishes it.</p>
+          <h2>Why Structure Is the Foundation of Every Great Screenplay</h2>
+          <p>If there is one skill that consistently separates amateur writers from professional writers, it's understanding structure. Structure isn't a formula—it's a framework. Think of structure as the architecture of your story. Without architecture, a building collapses. Without structure, a screenplay loses momentum.</p>
+          
+          <p>Strong structure helps writers create tension, maintain pacing, build emotional investment, guide character development, and deliver satisfying payoffs. Many unfinished scripts suffer from structural problems. The writer begins with enthusiasm but eventually loses direction because the story lacks a reliable framework. This is one reason foundational education remains so valuable. Programs that teach <a href="https://scriptschool.org/courses/">story structure</a> provide writers with tools they can use for every future project.</p>
+          <h2>Why Character Development Matters More Than Plot</h2>
+          <p>Many aspiring screenwriters focus heavily on plot. They obsess over twists, reveals, and dramatic moments. While plot is important, audiences connect most deeply with characters. Think about your favorite films. Chances are you remember the characters more than the plot mechanics. Compelling characters want something meaningful, face difficult obstacles, make consequential decisions, and experience transformation. When characters feel authentic, audiences become emotionally invested. When characters feel flat, even exciting plots can feel hollow. Professional screenwriting education helps writers understand how character motivation drives story progression. Instead of creating events that simply happen, writers learn how characters create momentum through their choices.</p>
+          <h2>Dialogue: The Most Misunderstood Skill in Screenwriting</h2>
+          <p>Many writers assume good dialogue means realistic dialogue. Professional screenwriters know that's not entirely true. Real conversations are often repetitive, unfocused, awkward, and inefficient. Screenplay dialogue serves a different purpose. Strong dialogue reveals character, conflict, relationships, emotion, and subtext. The best dialogue often communicates more through implication than explanation. Learning this skill requires practice, feedback, and analysis. It's one of the reasons <a href="https://scriptschool.org/private-consultations/">personalized mentorship</a> can be so valuable. Experienced instructors can quickly identify dialogue issues that writers may not notice themselves.</p>
+          <h2>The Importance of Writing for Specific Formats</h2>
+          <p>Not all screenplays are created equal. Feature films and television pilots operate differently. Each format requires specialized storytelling techniques.</p>
+          
+          <ul>
+            <li><strong>Feature Films:</strong> Feature scripts typically focus on complete narrative arcs, character transformation, single-story resolution, and concentrated pacing. Learn more about <a href="https://scriptschool.org/courses/">feature film writing programs</a>.</li>
+            <li><strong>Television Pilots:</strong> Television writing requires ongoing story potential, ensemble casts, episodic structure, season planning, and long-term conflict. Writers interested in television benefit from specialized instruction that focuses specifically on episodic storytelling, such as our <a href="https://scriptschool.org/courses/tv-pilot-lab/">TV Pilot Lab</a>.</li>
+          </ul>
+          <h2>Why Genre Training Accelerates Growth</h2>
+          <p>Every genre has its own rules. Not rigid rules—audience expectations. A horror audience expects tension. A thriller audience expects suspense. A comedy audience expects laughter. A drama audience expects emotional depth. Writers who understand these expectations can create more effective stories. Genre-focused education, such as <a href="https://scriptschool.org/courses/horror-movie-screenplay-writing/">Horror Movie Screenplay Writing</a>, helps writers explore audience psychology, story mechanics, genre conventions, and emotional pacing. Horror writers learn how to build suspense, escalate fear, control timing, create atmosphere, and manage tension. These skills make stories more engaging while helping writers develop confidence within their chosen genre.</p>
+          <h2>Why Feedback Is Essential for Improvement</h2>
+          <p>Imagine trying to improve your golf swing without ever watching yourself play, or learning music without hearing recordings. Improvement requires feedback. Screenwriting is no different. Constructive feedback helps writers identify structural weaknesses, character inconsistencies, dialogue issues, pacing problems, and narrative confusion. Unfortunately, many writers avoid feedback because they're afraid of criticism. Professional writers understand that feedback is a gift. It's an opportunity to improve. The most successful screenwriters actively seek notes because they understand that revision is where great scripts are created.</p>
+          <h2>Mentorship: The Shortcut Most Writers Overlook</h2>
+          <p>Books can teach concepts. Courses can teach techniques. Mentors provide context. An experienced mentor helps writers understand what matters most, what to prioritize, how to solve problems, and how professionals approach storytelling. Mentorship creates faster growth because feedback becomes personalized. Instead of receiving general advice, writers receive guidance tailored to their specific projects. This often saves months—or even years—of unnecessary frustration. Check out our <a href="https://scriptschool.org/private-consultations/">Private Script Consultations</a> for personalized one-on-one sessions.</p>
+          <h2>Why Community Makes Writers Better</h2>
+          <p>Writing can be lonely. Many aspiring screenwriters spend countless hours working alone. While solitude is part of the creative process, isolation can limit growth. Creative communities provide accountability, motivation, collaboration, networking, and support. Learning alongside other writers creates opportunities for feedback, discussion, and inspiration. Many successful careers begin through relationships formed within creative communities. Writers improve faster when they surround themselves with people pursuing similar goals. Discover more about our approach and community on the <a href="https://scriptschool.org/about-us/">About Us</a> page.</p>
+          <h2>Building a Portfolio That Demonstrates Your Skills</h2>
+          <p>Eventually, every aspiring screenwriter asks: How do I prove my abilities? The answer is through a portfolio. A strong portfolio demonstrates storytelling ability, technical skill, creative range, and professional commitment. Portfolio projects may include feature screenplays, television pilots, short films, or genre samples. The goal isn't simply to write more—the goal is to write better. Structured training helps writers develop projects strategically while receiving feedback throughout the process.</p>
+          <h2>Why Consistency Beats Inspiration</h2>
+          <p>One of the most important lessons professional writers learn is this: You cannot wait for inspiration. Inspiration is unpredictable. Professional habits are reliable. Successful writers develop systems that allow them to work consistently regardless of mood or motivation. Education supports this process by creating accountability, deadlines, clear goals, and measurable progress. Over time, consistency becomes one of the greatest predictors of success.</p>
+          <h2>The Difference Between Finishing a Script and Finishing a Great Script</h2>
+          <p>Many writers celebrate completing a screenplay, and they should. Finishing is a major accomplishment. But professional-level screenwriting requires more than completion—it requires refinement. The first draft is where the story appears. Revision is where the story improves. Professional writers often spend more time rewriting than drafting. They understand that dialogue can improve, characters can deepen, structure can strengthen, and themes can become clearer. Learning how to revise effectively is one of the most valuable skills a writer can develop.</p>
+          <h2>What Successful Screenwriters Have in Common</h2>
+          <p>When you study successful writers, certain patterns emerge. They consistently learn continuously, seek feedback, embrace revision, study storytelling, build communities, work with mentors, and develop discipline. Success rarely comes from talent alone; it comes from commitment to growth. The writers who improve fastest are often those who invest in education and actively develop their craft.</p>
+          <h2>Your Story Deserves More Than an Unfinished Draft</h2>
+          <p>Think about the screenplay you've always wanted to write—the idea you've carried for months, maybe years. Imagine finally finishing it. Imagine feeling confident in the structure, the dialogue, the characters, and the story. That level of confidence doesn't come from luck. It comes from skill development. And skill development becomes much easier when you follow a structured path.</p>
+          <h2>Ready to Take Your Screenwriting Career Seriously?</h2>
+          <p>Whether you're writing your first screenplay, exploring television writing, developing a horror script, looking for mentorship, seeking professional feedback, or building an industry-ready portfolio, now is the perfect time to invest in your growth. Don't spend another year trying to figure everything out alone. Learn from experienced professionals, develop stronger storytelling skills, build better habits, and finish better scripts. Most importantly, give your stories the opportunity they deserve.</p>
+          
+          <p>Explore the available programs, mentorship opportunities, and educational resources designed to help writers at every stage of their creative journey. Because the difference between an aspiring screenwriter and a professional one isn't talent. It's having the skills, support, and structure needed to consistently create great work.</p>
+          <!-- Complete Program Directory Blocks -->
+          <div class="directory-group">
+            <h3>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+              Screenwriting Courses
+            </h3>
+            <div class="directory-grid">
+              <div class="directory-item">
+                <a href="https://scriptschool.org/courses/">Screenwriting 101</a>
+                <span>Foundational storytelling principles and script format.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/courses/tv-pilot-lab/">TV Pilot Lab</a>
+                <span>Episodic structure, series bible, and ongoing series potential.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/courses/horror-movie-screenplay-writing/">Horror Movie Screenplay Writing</a>
+                <span>Suspense, pacing, psychological terror, and horror tropes.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/courses/">Feature Film Writing</a>
+                <span>Create a full-length screenplay with structured outlines.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/courses/">Write Your Feature</a>
+                <span>Continuous writing cohort with expert script coordinators.</span>
+              </div>
+            </div>
+          </div>
+          <div class="directory-group">
+            <h3>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path></svg>
+              Film Industry & Production Training
+            </h3>
+            <div class="directory-grid">
+              <div class="directory-item">
+                <a href="https://scriptschool.org/courses/">Pitching & Packaging</a>
+                <span>How to sell your script and find development deals.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/courses/">How to Raise Money for Your First Movie</a>
+                <span>Indie film financing strategies, tax credits, and investors.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/courses/">Casting Director Workshop</a>
+                <span>Work directly with professionals to find the right talent.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/courses/">Getting Your Script Made Masterclass</a>
+                <span>Production logistics and taking your script from page to screen.</span>
+              </div>
+            </div>
+          </div>
+          <div class="directory-group">
+            <h3>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+              Mentorship & Consultation
+            </h3>
+            <div class="directory-grid">
+              <div class="directory-item">
+                <a href="https://scriptschool.org/private-consultations/">Private Script Consultation</a>
+                <span>Get a detailed coverage review of your screenplay draft.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/about-us/">Screenplay Mentorship</a>
+                <span>Long-term script development with an industry writer.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/about-us/">Filmmaking Mentorship</a>
+                <span>Get director-level advice for preproduction and shooting.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/private-consultations/">Creative Coaching</a>
+                <span>Overcome writer's block and build consistency.</span>
+              </div>
+            </div>
+          </div>
+          <div class="directory-group">
+            <h3>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Youth & Beginner Programs
+            </h3>
+            <div class="directory-grid">
+              <div class="directory-item">
+                <a href="https://scriptschool.org/youth-programs/">Youth Filmmaking Programs</a>
+                <span>Creative training designed for high school and teenage writers.</span>
+              </div>
+              <div class="directory-item">
+                <a href="https://scriptschool.org/courses/">Beginner Screenwriting</a>
+                <span>Introductory sessions focused on formatting and outline basic skills.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <!-- FAQs SECTION -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="badge">Common Questions</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know about our classes, cohorts, and teaching methods.</p>
+      </div>
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>What is the fastest way to improve as a screenwriter?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              The fastest path typically combines structured education, practical writing experience, mentorship, and constructive feedback. Learning from experienced professionals helps writers avoid common mistakes and improve more efficiently.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>Can screenwriting really be taught?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Yes. While creativity is personal, screenwriting techniques such as story structure, character development, dialogue, pacing, and revision can absolutely be learned and improved through education and practice.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>Why do so many writers never finish their screenplays?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Common reasons include weak structure, lack of accountability, unclear story direction, perfectionism, and limited feedback. Structured learning helps writers overcome these obstacles.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>Is mentorship worth it for aspiring screenwriters?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Mentorship can dramatically accelerate growth by providing personalized feedback, professional guidance, accountability, and industry insight.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 5 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>How important is screenplay structure?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Structure is one of the most important aspects of screenwriting. It helps manage pacing, character arcs, emotional impact, and audience engagement.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 6 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>What is the difference between a feature screenplay and a TV pilot?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Feature films tell a complete story within a single script. TV pilots establish characters, worlds, and conflicts designed to continue across multiple episodes and seasons.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 7 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>How can feedback improve my screenplay?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Feedback helps identify issues involving pacing, dialogue, structure, character development, and clarity that writers often struggle to recognize independently.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 8 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>Should beginners start with foundational training?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Absolutely. Learning story structure, character development, dialogue, formatting, and narrative flow creates a strong foundation for future growth.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 9 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>Are genre-specific courses useful?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Yes. Genre-focused education helps writers understand audience expectations and storytelling techniques unique to specific genres such as horror, thriller, drama, or television.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 10 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>How long does it take to become a professional-level screenwriter?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              The timeline varies, but writers who consistently practice, seek feedback, work with mentors, and continue learning often improve much faster than those relying solely on self-study.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 11 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>What's the biggest mistake aspiring screenwriters make?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Trying to learn entirely through trial and error. While experimentation is valuable, structured education and mentorship can significantly shorten the learning curve.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 12 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>Can screenwriting courses help me build a portfolio?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Yes. Many programs help writers create feature scripts, television pilots, and writing samples that demonstrate storytelling ability and technical competence.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 13 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>What should I do if I have multiple unfinished scripts?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Focus on learning structure and developing a repeatable writing process. Many unfinished projects result from storytelling challenges rather than a lack of creativity.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 14 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>How do I know if my screenplay is good?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              The best way to evaluate a screenplay is through constructive feedback from experienced readers, mentors, instructors, or fellow writers who can provide objective insight.
+            </div>
+          </div>
+        </div>
+        <!-- FAQ 15 -->
+        <div class="faq-item">
+          <div class="faq-header">
+            <h3>What should my next step be?</h3>
+            <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content">
+              Choose a learning path that aligns with your goals, commit to consistent writing, seek feedback regularly, and continue developing your storytelling skills through education and practice.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="container contact-grid">
+      
+      <!-- Contact Info -->
+      <div class="contact-info-wrap">
+        <span class="badge">Get in Touch</span>
+        <h2>Connect With Us</h2>
+        <p>Have questions about registration, customized mentorship schedules, or payment plans? Send us an email or give us a call.</p>
+        
+        <div class="contact-methods">
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+            </div>
+            <div class="contact-text">
+              <h4>Call Us</h4>
+              <p>+1 (512) 612-5230</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </div>
+            <div class="contact-text">
+              <h4>Email Support</h4>
+              <a href="mailto:contact@scriptschool.org">contact@scriptschool.org</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="position:absolute; width:10px; height:10px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            </div>
+            <div class="contact-text">
+              <h4>Our Location</h4>
+              <p>5900 Balcones Dr Suit 100, Austin, TX 78731, United States</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Embedded Google Map -->
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13773.321545718049!2d-97.754955!3d30.341559000000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bf2835640855%3A0xaa6dfd5f7f6ebc04!2sScript%20School!5e0!3m2!1sen!2sbd!4v1780220467395!5m2!1sen!2sbd" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-wrap">
+      <div class="footer-logo">
+        SCRIPT<span>SCHOOL</span>
+      </div>
+      
+      <div class="social-links">
+        <a href="https://www.facebook.com/scriptschoolUS" class="social-link" aria-label="Facebook">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/script_school" class="social-link" aria-label="Instagram">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://x.com/script_school" class="social-link" aria-label="X (Twitter)">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+      <div class="copyright">
+        &copy; 2026 Script School. All rights reserved. Austin, Texas.
+      </div>
+    </div>
+  </footer>
+  <!-- Accordion JavaScript Interaction -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const header = item.querySelector('.faq-header');
+        const body = item.querySelector('.faq-body');
+        header.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+          // Close all FAQ items
+          faqItems.forEach(otherItem => {
+            otherItem.classList.remove('active');
+            otherItem.querySelector('.faq-body').style.maxHeight = '0px';
+          });
+          // Toggle current
+          if (!isActive) {
+            item.classList.add('active');
+            // Allow dynamic calculation for height
+            body.style.maxHeight = body.scrollHeight + 'px';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
